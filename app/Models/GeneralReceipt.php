@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class GeneralReceipt extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'date',
+        'entity_id',
+        'mode',
+        'account_id',
+        'amount',
+    ];
+
+    public function lines()
+    {
+        return $this->hasMany(
+            GeneralReceiptLine::class,
+            'general_receipt_id'
+        );
+    }
+
+    public function payments()
+    {
+        return $this->hasMany(
+            TransactionPayment::class,
+            'transaction_id'
+        )->where('type', 'receipt');
+    }
+
+}

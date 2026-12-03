@@ -1,0 +1,31 @@
+<div class="modal-dialog" role="document">
+  <div class="modal-content">
+
+    {!! Form::open(['url' => action('RepController@store'), 'method' => 'post', 'id' => 'rep_add_form' ]) !!}
+
+    <div class="modal-header">
+      <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      <h4 class="modal-title">Add Representative</h4>
+    </div>
+
+    <div class="modal-body" style="font-size:20px">
+      <div class="form-group">
+        {!! Form::label('name', __( 'Name' ) . ':*') !!}
+          {!! Form::text('name', null, ['class' => 'form-control', 'required', 'placeholder' => __( 'Name' ), 'style'=>"height: 50px;" ]); !!}
+      </div>
+
+      <div class="form-group">
+        {!! Form::label('code', __( 'Code' ) . ':*') !!}
+          {!! Form::text('code', null, ['class' => 'form-control', 'required', 'placeholder' => __( 'Code' ), 'style'=>"height: 50px;" ]); !!}
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="submit" class="btn btn-primary">SAVE</button>
+      <button type="button" class="btn btn-default" data-dismiss="modal">CLOSE</button>
+    </div>
+
+    {!! Form::close() !!}
+
+  </div><!-- /.modal-content -->
+</div><!-- /.modal-dialog -->
